@@ -1,0 +1,603 @@
+/* UNIVERSAL STYLES & RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  font-family: 'Poppins', sans-serif;
+  background-color:goldenrod;
+  color: #111111;
+  line-height: 1.6;
+  padding-top: 100px;
+  overflow-x: hidden;
+}
+
+/*  HEADER & NAVIGATION BAR*/
+header {
+  background-color: #af7b7b; /* Dark header for Afro Urban theme */
+  color: #e0dbdb;
+  padding: 20px 60px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Flexbox layout for logo/name and navigation links */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items:normal;
+  
+}
+
+/* Navigation links styling */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Hover effect for navigation links */
+nav ul li a:hover {
+  color: rgb(38, 0, 255);
+  border-bottom: 2px solid rgb(102, 0, 255);
+}
+a{
+  text-decoration: none;
+}
+
+/* ===== HERO SECTION (mirrors ABOUT layout, fixed for current HTML) ===== */
+.logo{
+  text-decoration: none;
+  color: white;
+}
+.hero-section {
+  padding: 80px 60px;
+  background: linear-gradient(rgb(71, 170, 209), rgb(235, 203, 135));
+
+  display:block;
+  justify-content: space-between;
+  align-items:after;
+  flex-wrap: wrap;        /* allows stacking on smaller screens */
+  gap: 50px;
+}
+
+/* Text column */
+.hero {
+  flex: 1;
+  min-width: 300px;
+  float: right;
+}
+
+/* Image column (floats to the right) */
+.profile-image {
+  flex: 1;
+  display:block;
+  margin: 30px;
+  justify-content: flex-end;   /* pushes image to the right */
+  align-items: center;
+  max-width: 250px;            /* same limit as About */
+}
+
+/* Image styling identical to About */
+.profile-image img {
+  width: 320px;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(90, 29, 29, 0.2);
+  object-fit: cover;
+}
+/* Reusable button styling */
+.btn {
+  display: inline-block;
+  background-color: rgb(0, 26, 255);
+  color: white;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 30px;
+  }
+
+  .profile-image {
+    justify-content: center;
+    max-width: 250px;
+  }
+
+  .profile-image img {
+    width: 250px;
+  }
+}
+/*  ABOUT SECTION */
+#about {
+  padding: 50px 60px;
+  background-color: #f8f8f8; /*light contrast against hero */
+ 
+}
+
+/* Flexbox layout for image and text side by side */
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* makes it responsive */
+  gap: 50px;
+}
+
+/* About Image styling */
+.about-image img {
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* About Content styling */
+.about-content {
+  flex: 1; /* takes remaining width next to image */
+  min-width: 300px;
+}
+
+.about-content h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.about-content p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+/* Personal info list styling */
+.personal-info {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.personal-info li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.personal-info strong {
+  color: rgb(17, 0, 255); /* highlight labels */
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  #about {
+    padding: 60px 30px;
+  }
+
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 250px;
+  }
+}
+
+/* SKILLS SECTION*/
+#skills {
+  padding: 80px 60px;
+  background-color: #fff;
+  text-align: center;
+}
+
+#skills h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #792a2a;
+}
+
+#skills p {
+  font-size: 1rem;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+}
+
+/* Grid layout for skill cards */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+/* Skill card styling */
+.skill-card {
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+  max-width: 250px;
+}
+
+/* Hover effect for cards */
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Titles inside cards */
+.skill-card h3 {
+  font-size: 1.3rem;
+  color: rgb(68, 0, 255);
+  margin-bottom: 10px;
+}
+
+/* Description text */
+.skill-card p {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/*RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  #skills {
+    padding: 60px 30px;
+  }
+
+  #skills h2 {
+    font-size: 1.8rem;
+  }
+
+  .skills-grid {
+    gap: 20px;
+  }
+
+  .skill-card {
+    max-width: 100%;
+  }
+}
+
+/* PROJECTS SECTION*/
+#projects {
+  padding: 80px 60px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+#projects h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+#projects p {
+  font-size: 1rem;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.7;
+}
+
+/* Grid layout for project cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  justify-items: center;
+}
+
+/* Individual project card styling */
+.project-card {
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden; /* ensures images don’t overflow */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hover effect for entire card */
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Project image */
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Project title */
+.project-card h3 {
+  font-size: 1.3rem;
+  color: rgb(25, 0, 255);
+  margin: 15px 0 10px 0;
+}
+
+/* Project description */
+.project-card p {
+  flex-grow: 1;
+  font-size: 0.95rem;
+  color: #333;
+  padding: 0 20px 15px;
+  line-height: 1.6;
+}
+
+/* Links section (Live Demo, GitHub) */
+.project-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px 0 20px;
+}
+
+/* Style for project buttons */
+.project-links a {
+  background-color: black;
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Hover effects for project links */
+.project-links a:hover {
+  background-color: orange;
+  color: black;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  #projects {
+    padding: 60px 30px;
+  }
+
+  #projects h2 {
+    font-size: 1.8rem;
+  }
+
+  .projects-grid {
+    gap: 25px;
+  }
+
+  .project-card img {
+    height: 180px;
+  }
+}
+
+/* ==============================
+   CONTACT SECTION
+   ============================== */
+#contact {
+  padding: 80px 60px;
+  background-color: #fff;
+  text-align: center;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+#contact p {
+  font-size: 1rem;
+  color: #444;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.7;
+}
+
+/* Contact container layout */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== FORM STYLING ===== */
+.contact-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Grouping label + input neatly */
+.form-group {
+  text-align: left;
+}
+
+/* Label styling */
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+/* Input and textarea styling */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+/* Focus effect for form fields */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: orange;
+  box-shadow: 0 0 5px rgba(255, 165, 0, 0.5);
+}
+
+/* Reusing .btn for send button */
+.contact-form .btn {
+  align-self: center;
+}
+
+/* ===== SOCIAL LINKS ===== */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Hover color for social links */
+.social-links a:hover {
+  color: orange;
+}
+
+/* Email display styling */
+.email-display {
+  margin-top: 25px;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+@media (max-width: 768px) {
+  #contact {
+    padding: 60px 30px;
+  }
+
+  #contact h2 {
+    font-size: 1.8rem;
+  }
+
+  .contact-form {
+    max-width: 100%;
+  }
+}
+
+/* FOOTER SECTION */
+footer {
+  background-color: #000; /* Deep black footer */
+  color: #fff;
+  padding: 30px 60px;
+  text-align: center;
+}
+
+/* Container to align content neatly */
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Copyright text */
+.footer-container p {
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+/*  Footer Links (Navigation Shortcuts) */
+.footer-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Hover effect for footer nav links */
+.footer-links li a:hover {
+  color: orange;
+  border-bottom: 1px solid orange;
+}
+
+/*  Footer Social Links  */
+.footer-socials {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.footer-socials a {
+  text-decoration: none;
+  color: skyblue;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Hover effects for social links */
+.footer-socials a:hover {
+  color: orange;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  footer {
+    padding: 25px 30px;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+  .footer-socials {
+    gap: 15px;
+  }
+
+  .footer-container p {
+    font-size: 0.9rem;
+  }
+}
